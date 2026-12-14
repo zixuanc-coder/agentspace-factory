@@ -1,0 +1,55 @@
+id: rr-analysis
+order: 20
+domain: 需求管理
+name: 原始需求分析
+input: 原始反馈
+output: RR 分析卡片
+activities:
+  - id: rr-analysis-classify
+    name: 问题分类
+    input: 原始反馈
+    output: 需求候选
+    gate: 分类有原始证据，咨询、缺陷和重复项转交对应流程
+    target: L4
+    deps: [agent-02, workflow-02, skill-04, knowledge-history, tool-requirements, rule-04, evaluation-04]
+    produces: []
+  - id: rr-analysis-clarify
+    name: 澄清需求
+    input: 需求候选
+    output: 澄清记录
+    gate: 给出用户、场景、问题及待确认项
+    target: L4
+    deps: [agent-02, workflow-02, skill-05, knowledge-scenarios, tool-requirements, rule-05, evaluation-05]
+    produces: []
+  - id: rr-analysis-match
+    name: 匹配存量能力
+    input: 澄清记录
+    output: 能力差距
+    gate: 对比全量 Spec 与 Release Note，列明已有能力、差距及证据
+    target: L4
+    deps: [agent-02, workflow-02, skill-06, knowledge-spec, knowledge-release-notes, tool-requirements, rule-06, evaluation-06]
+    produces: []
+  - id: rr-analysis-value
+    name: 判断需求价值
+    input: 能力差距
+    output: 价值依据
+    gate: 引用产品规划与竞品依据，明确价值和不确定项
+    target: L4
+    deps: [agent-02, workflow-02, skill-07, knowledge-roadmap, knowledge-competitors, tool-requirements, rule-07, evaluation-07]
+    produces: []
+  - id: rr-analysis-quality
+    name: 检查需求质量
+    input: 价值依据
+    output: 检查结果
+    gate: 检查信息完整性、可验证性及证据链接
+    target: L4
+    deps: [agent-02, workflow-02, skill-08, knowledge-history, tool-requirements, rule-08, evaluation-08]
+    produces: []
+  - id: rr-analysis-report
+    name: 生成分析卡片
+    input: 检查结果
+    output: RR 分析卡片
+    gate: 输出标准卡片，保留 PM 审核意见
+    target: L4
+    deps: [agent-02, workflow-02, skill-09, knowledge-feature-tree, tool-requirements, rule-09, evaluation-09, template-02]
+    produces: []

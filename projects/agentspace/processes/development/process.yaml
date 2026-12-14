@@ -1,0 +1,31 @@
+id: development
+order: 60
+domain: 研发交付
+name: 功能开发
+input: 增量设计
+output: 变更请求
+activities:
+  - id: development-01
+    name: 制定实现计划
+    input: 增量设计
+    output: 开发计划
+    gate: 核对开发计划的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-06, skill-19, knowledge-architecture, tool-repository, rule-19, evaluation-19]
+    produces: []
+  - id: development-02
+    name: 实现代码变更
+    input: 开发计划
+    output: 变更集
+    gate: 核对变更集的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-06, skill-20, knowledge-components, knowledge-spec, tool-repository, rule-20, evaluation-20]
+    produces: []
+  - id: development-03
+    name: 自测并提交
+    input: 变更集
+    output: 变更请求
+    gate: 核对变更请求的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-06, skill-21, knowledge-testing, tool-repository, rule-21, evaluation-21]
+    produces: []

@@ -1,0 +1,31 @@
+id: design
+order: 50
+domain: 研发交付
+name: 功能设计
+input: 准入清单
+output: 增量设计
+activities:
+  - id: design-01
+    name: 梳理场景
+    input: 准入清单
+    output: 增量 Spec
+    gate: 核对增量 Spec的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-05, skill-16, knowledge-spec, tool-repository, rule-16, evaluation-16]
+    produces: []
+  - id: design-02
+    name: 设计交互
+    input: 增量 Spec
+    output: 交互说明
+    gate: 核对交互说明的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-05, skill-17, knowledge-components, tool-repository, rule-17, evaluation-17]
+    produces: []
+  - id: design-03
+    name: 评估技术依赖
+    input: 交互说明
+    output: 增量设计
+    gate: 核对增量设计的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-05, skill-18, knowledge-architecture, tool-repository, rule-18, evaluation-18, template-05]
+    produces: []

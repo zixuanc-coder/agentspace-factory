@@ -1,0 +1,31 @@
+id: fe-planning
+order: 30
+domain: 需求管理
+name: FE 增量编排
+input: 已接纳 RR
+output: FE Backlog
+activities:
+  - id: fe-planning-01
+    name: 匹配已有 FE
+    input: 已接纳 RR
+    output: 匹配结果
+    gate: 核对匹配结果的完整性和引用依据
+    target: L4
+    deps: [agent-02, workflow-03, skill-10, knowledge-feature-tree, knowledge-fe-backlog, tool-requirements, rule-10, evaluation-10]
+    produces: []
+  - id: fe-planning-02
+    name: 拆分或合并
+    input: 匹配结果
+    output: FE 变更
+    gate: 核对FE 变更的完整性和引用依据
+    target: L4
+    deps: [agent-02, workflow-03, skill-11, knowledge-spec, tool-requirements, rule-11, evaluation-11]
+    produces: []
+  - id: fe-planning-03
+    name: 更新覆盖关系
+    input: FE 变更
+    output: FE Backlog
+    gate: 核对FE Backlog的完整性和引用依据
+    target: L4
+    deps: [agent-02, workflow-03, skill-12, knowledge-fe-backlog, tool-requirements, rule-12, evaluation-12, template-03]
+    produces: []

@@ -1,0 +1,31 @@
+id: backlog
+order: 40
+domain: 需求管理
+name: 需求池治理
+input: FE Backlog
+output: 准入清单
+activities:
+  - id: backlog-01
+    name: 价值排序
+    input: FE Backlog
+    output: 优先级
+    gate: 核对优先级的完整性和引用依据
+    target: L4
+    deps: [agent-02, workflow-04, skill-13, knowledge-roadmap, tool-requirements, rule-13, evaluation-13]
+    produces: []
+  - id: backlog-02
+    name: 判断快赢资格
+    input: 优先级
+    output: 路由建议
+    gate: 核对路由建议的完整性和引用依据
+    target: L4
+    deps: [agent-02, workflow-04, skill-14, knowledge-certification, tool-requirements, rule-14, evaluation-14]
+    produces: []
+  - id: backlog-03
+    name: 校验依赖与容量
+    input: 路由建议
+    output: 准入清单
+    gate: 核对准入清单的完整性和引用依据
+    target: L4
+    deps: [agent-02, workflow-04, skill-15, knowledge-milestones, tool-requirements, rule-15, evaluation-15, template-04]
+    produces: []

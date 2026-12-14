@@ -33,36 +33,9 @@ const types=['Agent','Workflow','Skill','知识','工具','模板','规范','评
 const paths=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 3h7v6H3z M14 15h7v6h-7z M6 9v9h8 M10 6h8v9','M3 7l9-5 9 5-9 5z M3 12l9 5 9-5 M3 17l9 5 9-5','M9 2h6v5H9z M3 17h6v5H3z M15 17h6v5h-6z M12 7v5 M6 17v-5h12v5','M2 12h5l3-8 4 16 3-8h5','M4 6c0-5 16-5 16 0s-16 5-16 0v12c0 5 16 5 16 0V6 M4 12c0 5 16 5 16 0'];
 const icon=i=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[i]+'"/></svg>';
 const clone=obj=>JSON.parse(JSON.stringify(obj));const blank=name=>({id:uid(),name,demo:false,flows:[],assets:[],features:[],logs:[]});
-function demo(){
- const d=blank('AgentSpace');d.demo=true;
- const specs=[
- ['业界洞察','产品规划','行业动态','洞察简报','采集竞品动态|公开资料索引|资料摘要','对比产品能力|产品特性树|差异清单','归纳机会点|产品规划|洞察简报'],
- ['原始需求分析','需求管理','原始反馈','RR 分析卡片','问题分类|历史案例|需求候选','澄清需求|用户场景库|澄清记录','匹配存量能力|全量 Spec、Release Note|能力差距','判断需求价值|产品规划、竞品洞察|价值依据','检查需求质量|历史案例|检查结果','生成分析卡片|产品特性树|RR 分析卡片'],
- ['FE 增量编排','需求管理','已接纳 RR','FE Backlog','匹配已有 FE|产品特性树、存量 FE|匹配结果','拆分或合并|全量 Spec|FE 变更','更新覆盖关系|存量 FE|FE Backlog'],
- ['需求池治理','需求管理','FE Backlog','准入清单','价值排序|产品规划|优先级','判断快赢资格|特性认证记录|路由建议','校验依赖与容量|版本计划|准入清单'],
- ['功能设计','研发交付','准入清单','增量设计','梳理场景|全量 Spec|增量 Spec','设计交互|组件规范|交互说明','评估技术依赖|架构基线|增量设计'],
- ['功能开发','研发交付','增量设计','变更请求','制定实现计划|架构基线|开发计划','实现代码变更|组件规范、全量 Spec|变更集','自测并提交|测试基线|变更请求'],
- ['测试验证','研发交付','变更请求','验证报告','生成回归用例|测试基线、全量 Spec|用例集','执行验证|测试基线|验证报告'],
- ['版本发布','研发交付','验证报告','发布记录','核对发布条件|版本计划|发布清单','发布与观察|回退预案|发布记录','回写知识|全量 Spec|Release Note'],
- ['问题响应闭环','运营支撑','用户问题','处置记录','匹配常见问题|历史案例|分类结果','定位并复核|Release Note|处置记录'],
- ['代码检视与重构','质量治理','代码变更','检视报告','扫描变更|组件规范|问题清单','评估影响|架构基线|检视报告'],
- ['交付日报','项目管理','当日进展','日报','汇聚交付数据|版本计划|交付统计','识别风险|存量 FE|日报']];
- function asset(t,name,n){let a=d.assets.find(a=>a.t===t&&a.name===name);if(!a){a={id:uid(),t,name,status:n%10<2?0:n%10<5?1:2,ref:'',ver:'',note:''};d.assets.push(a)}return a.id}
- specs.forEach(([name,domain,input,output,...steps],i)=>{
- let f={id:uid(),name,domain,input,output,steps:[]};d.flows.push(f);
- steps.forEach((x,j)=>{let [s,k,out]=x.split('|'),n=i*7+j*3;
- let deps=[asset(0,domain+'助手',i+5),asset(1,name+'流程',i*3+7),asset(2,s,n+4),...k.split('、').map((v,b)=>asset(3,v,n+b+6)),asset(4,['信息检索','需求管理','代码仓','工单','质量检查','项目管理'][['产品规划','需求管理','研发交付','运营支撑','质量治理','项目管理'].indexOf(domain)],n+8),asset(6,s+'规则',n+2),asset(7,s+'评估集',n+1)];
- if(j===steps.length-1&&i!==5)deps.push(asset(5,out+'模板',n+5));
- f.steps.push({id:uid(),name:s,input:j?f.steps[f.steps.length-1].output:input,output:out,gate:'核对'+out+'的完整性和引用依据',target:5,deps,produces:[]})
- })});
- d.flows[7].steps[2].produces=[asset(3,'Release Note',1)];d.flows[0].steps[2].produces=[asset(3,'竞品洞察',1)];
- for(let [path,lv] of [['任务管理/定时任务','55555'],['任务管理/事件任务','55432'],['协同执行/Workflow','44320'],['协同执行/AgentTeam','43110'],['工程资产/Skill 管理','55443'],['工程资产/连接器','33200']])addPath(d,path,[...lv].map(Number));
- for(let i=0;i<8;i++){let s=d.flows[1].steps[i%6];d.logs.push({id:uid(),date:today(),step:s.id,feature:d.features.filter(a=>a.parent)[i%6].id,work:'RR-00'+(i+1),task:i===3?'':'T-10'+i,mode:i===3?1:i===2?2:3,result:i===6?2:1,actual:i===3?[]:i===2?s.deps.slice(0,3):[...s.deps],note:i===2?'人工补充存量能力证据，检查知识检索。':i===6?'分类错误，补充回归案例。':'',closed:false,trace:'',snapshot:''})}
- return d
-}
 function addPath(d,path,lv){let parent='',leaf;const parts=path.split('/').map(x=>x.trim());if(parts.some(x=>!x))throw Error('特性路径不可包含空层级');for(let name of parts){leaf=d.features.find(x=>x.name===name&&x.parent===parent);if(!leaf){leaf={id:uid(),parent,name,lv:[0,0,0,0,0]};d.features.push(leaf)}parent=leaf.id}leaf.lv=lv}
 let db,raw,tab=0,sel='',filter=-1,query='',collapsed=new Set(),timer,callbacks=[],locked=false;
-function init(){try{raw=localStorage.getItem(key);if(raw){db=JSON.parse(raw);db.projects.forEach(validate);return}}catch(e){locked=true}db={v:1,current:0,projects:[demo(),blank('我的项目')]};if(!locked)save()}
+function init(){try{raw=localStorage.getItem(key);if(raw){db=JSON.parse(raw);db.projects.forEach(validate);return}}catch(e){locked=true}db={v:1,current:0,projects:[blank('我的项目')]};if(!locked)save()}
 function save(){try{if(locked||localStorage.getItem(key)!==raw)throw Error('存储不可用或其他窗口已修改数据，请导出并刷新。');let val=JSON.stringify(db);localStorage.setItem(key,val);raw=val;return true}catch(e){locked=true;alert('本次修改仅在内存中，请立即导出项目备份。'+e.message);return false}}
 const D=()=>db.projects[db.current],A=id=>D().assets.find(a=>a.id===id),steps=()=>D().flows.flatMap(f=>f.steps),S=id=>steps().find(s=>s.id===id),F=id=>D().features.find(a=>a.id===id),pathOf=x=>x?(x.parent?pathOf(F(x.parent))+'/':'')+x.name:'',unique=a=>[...new Set(a)],required=ss=>unique(ss.flatMap(s=>s.deps)).map(A),pct=(a,b)=>b?Math.round(a/b*100)+'%':'—',tag=(s,n=3)=>'<span class="tag s'+n+'">'+esc(s)+'</span>',none=s=>'<div class="empty">'+esc(s)+'</div>',options=(pairs,v)=>pairs.map(([k,s])=>'<option value="'+esc(k)+'" '+(k==v?'selected':'')+'>'+esc(s)+'</option>').join(''),opts=(arr,v)=>options(arr.map((s,i)=>[i,s]),v);
 function act(fn){return 'onclick="callbacks['+(callbacks.push(fn)-1)+'](this)"'}
@@ -70,15 +43,15 @@ function btn(label,fn,cls='link',extra=''){return '<button type="button" class="
 const tbl=(headers,rows,cls='')=>'<div class="scroll"><table class="'+cls+'"><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
 const box=(title,body,actions='')=>'<section class="panel"><div class="between"><h2>'+esc(title)+'</h2><div class="actions">'+actions+'</div></div>'+body+'</section>';
 function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2900)}
-function done(msg='已保存'){$('modal').close();let ok=save();render();if(ok)notify(msg)}
+function done(msg='已保存'){$('modal').close();if(D().sourceId){detach();msg='已另存为本地副本，未写入磁盘文件'}let ok=save();render();if(ok)notify(msg)}
 function go(n,id=''){if(n!==tab||n===1)mode='map';full=false;document.body.style.overflow='';viewKey='';pageNo=0;tab=n;sel=id;kind=filter=-1;query='';$('modal').close();render();scrollTo(0,0)}
 function render(){
  callbacks=[];let d=D();
- $('side').innerHTML='<div class="brand"><svg viewBox="0 0 40 40"><path fill="#59dbc2" d="M3 11 20 2l17 9-17 9z"/><path fill="#2fae9a" d="M3 16l17 9 17-9v7l-17 9L3 23z"/><path fill="#9af1dc" d="M3 27l17 9 17-9v4l-17 9-17-9z"/></svg><div>Factory Console<small>AGENTSPACE</small></div></div><select aria-label="项目" onchange="db.current=+this.value;save();go(0)">'+options(db.projects.map((p,i)=>[i,(p.demo?'示例 · ':'')+p.name]),db.current)+'</select>'+titles.map((t,i)=>(i===0?'<div class="caption">工作台</div>':i===4?'<div class="caption">运营与维护</div>':'')+'<button class="'+(i===tab?'active':'')+'" onclick="go('+i+')">'+icon(i)+t+'</button>').join('')+'<footer><i class="dot"></i>本地离线版　v0.2.0</footer>';
- $('top').innerHTML='<div class="row">'+esc(d.name)+'　/　'+titles[tab]+' '+(d.demo?tag('示例数据',1):tag('我的数据',2))+'</div><div class="actions">'+(locked?tag('未持久化，请导出',0):'本机浏览器保存')+btn('导出备份',backup,'mini')+btn('＋ 新建项目',()=>project(),'mini')+'</div>';
+ $('side').innerHTML='<div class="brand"><svg viewBox="0 0 40 40"><path fill="#59dbc2" d="M3 11 20 2l17 9-17 9z"/><path fill="#2fae9a" d="M3 16l17 9 17-9v7l-17 9L3 23z"/><path fill="#9af1dc" d="M3 27l17 9 17-9v4l-17 9-17-9z"/></svg><div>Factory Console<small>AGENTSPACE</small></div></div><select aria-label="项目" onchange="db.current=+this.value;save();go(0)">'+options(db.projects.map((p,i)=>[i,(p.demo?'示例 · ':'')+p.name+(p.sourceId?' [文件]':'')]),db.current)+'</select>'+titles.map((t,i)=>(i===0?'<div class="caption">工作台</div>':i===4?'<div class="caption">运营与维护</div>':'')+'<button class="'+(i===tab?'active':'')+'" onclick="go('+i+')">'+icon(i)+t+'</button>').join('')+'<footer><i class="dot"></i>本地离线版　v0.3.0</footer>';
+ $('top').innerHTML='<div class="row">'+esc(d.name)+'　/　'+titles[tab]+' '+(d.demo?tag('示例数据',1):tag('我的数据',2))+'</div><div class="actions">'+(locked?tag('未持久化，请导出',0):d.sourceId?tag('文件快照',4):'浏览器项目')+btn('打开工程',()=>openFolder(),'mini')+(d.sourceId?btn('重新读取',()=>openFolder(true),'primary mini'):'')+btn('导出备份',backup,'mini')+btn('＋ 新建项目',()=>project(),'mini')+'</div>';
  let h=['从研发全景进入各条流程，查看资产依赖与执行反馈。','选择流程，沿箭头查看 AI 作业及其消费的知识。','维护工程资产的状态、版本、来源及生产消费关系。','按产品特性逐层评估五个研发阶段的自动化能力。','以实际作业为单位记录 Task、人工介入和纠错结果。','管理离线项目、导入实际数据或迁移备份。'][tab];
  let actions=[d.demo?btn('使用流程模板建项目',()=>project(true),'primary'):btn('查看流程',()=>go(1),'primary'),btn('＋ 新建流程',()=>flow(),'primary'),btn('导出 CSV',exportAssets,'')+btn('导入 CSV',importAssets,'')+btn('＋ 新建资产',()=>asset(),'primary'),btn('导入 CSV',importTree,'')+btn('＋ 新建特性',()=>feature(),'primary'),btn('导入记录',importLogs,'')+btn('＋ 记录作业',()=>log(),'primary'),btn('导入项目备份',restore,'primary')][tab];
- $('page').innerHTML='<div class="between"><div><h1>'+titles[tab]+'</h1><p>'+h+'</p></div><div class="actions">'+actions+'</div></div>'+[overviewPage,flowPage,assetsPage,featPage,feedback,data][tab]();attach();
+ $('page').innerHTML='<div class="between"><div><h1>'+titles[tab]+'</h1><p>'+h+'</p></div><div class="actions">'+actions+'</div></div>'+(d.sourceId?'<p>来源　'+esc(d.sourceId)+' · 改文件后请重新读取。页面编辑只保留为浏览器副本，不会回写文件。</p>':'')+(!tab&&!d.flows.length?entry():[overviewPage,flowPage,assetsPage,featPage,feedback,data][tab]());attach();
 }
 function metric(name,a,b,desc,color){return '<div class="metric"><div class="between"><div><div class="mLabel"><span style="color:'+color+'">'+sym([8,7,11,13][["资产建设完整度","资产验证覆盖率","全阶段 L4 占比","自主作业完成率"].indexOf(name)],16)+'</span>'+esc(name)+'</div><strong>'+pct(a,b)+'</strong></div><div class="ring" style="background:conic-gradient('+color+' '+(b?a/b*100:0)+'%,#243349 0)"></div></div><small>'+a+' / '+b+'　'+desc+'</small></div>'}
 function home(){
@@ -151,7 +124,7 @@ function validate(d){
  assert(unique(d.features.map(x=>x.parent+'/'+x.name)).length===d.features.length,'特性路径重复');
  let seen=new Set();for(let l of d.logs){check(l);assert(str(l,['date','step','feature','work','task','trace','note','snapshot'])&&ss.has(l.step)&&(!l.feature||fs.has(l.feature))&&num(l.mode,modes)&&num(l.result,results)&&typeof l.closed==='boolean'&&refs(l.actual)&&/^\d{4}-\d\d-\d\d$/.test(l.date)&&!isNaN(Date.parse(l.date)),'执行数据格式不正确');checkLog(l,[]);let k=l.step+'/'+l.work;assert(!seen.has(k),'作业重复');seen.add(k)}
 }
-function restore(){pick('.json',t=>{let {version,project:d}=JSON.parse(t);if(version!==1)throw Error('仅支持版本 1');validate(d);while(db.projects.some(x=>x.name===d.name))d.name+=' 副本';d.id=uid();newProject(d);done('已作为新项目导入')})}
+function restore(){pick('.json',t=>{let {version,project:d}=JSON.parse(t);if(version!==1)throw Error('仅支持版本 1');validate(d);delete d.sourceId;while(db.projects.some(x=>x.name===d.name))d.name+=' 副本';d.id=uid();newProject(d);done('已作为新项目导入')})}
 const csvHead=['特性路径',...stages];
 function csv(rows,name,head=csvHead){download(name+'.csv','\uFEFF'+[head,...rows].map(row=>row.map(x=>'"'+String(x).replace(/^[=+@\-\t\r]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n'),'text/csv;charset=utf-8')}
 const assetHead=['类型','资产名称','建设状态','版本','来源','说明'];
@@ -178,7 +151,7 @@ function parseCSV(text){let rows=[],row=[],s='',q=false;for(let i=0;i<text.lengt
 function importTree(){pick('.csv',t=>{let [head,...rows]=parseCSV(t);if(!head||head.join()!==csvHead.join()||!rows.length)throw Error('请使用 UTF-8 CSV 模板');let d=clone(D()),seen=new Set();rows.forEach(([path,...values],i)=>{path=path.replace(/^'(?=[=+@-])/,'').split('/').map(x=>x.trim()).join('/');let lv=values.map(x=>levels.indexOf(x.toUpperCase()||'未知'));if(lv.length!==5||lv.includes(-1)||seen.has(path))throw Error('第 '+(i+2)+' 行等级、列数或路径重复，请检查');seen.add(path);addPath(d,path,lv)});validate(d);if(confirm('合并 '+rows.length+' 条路径？同路径等级将更新，空白表示未知，其他路径保留。')){D().features=d.features;collapsed.clear();done('特性地图已更新')}})}
 function logTemplate(){let s=steps()[0];if(!s)return notify('请先添加作业节点');download('activity-template.json',JSON.stringify([{id:uid(),date:today(),work:'FE-示例-请修改',step:s.id,feature:'',task:'',mode:1,result:1,actual:[],note:'',closed:false,trace:'',snapshot:''}],null,2))}
 function importLogs(){pick('.json',t=>{let list=JSON.parse(t);if(!Array.isArray(list)||!list.length)throw Error('请导入 JSON 数组');let d=clone(D());d.logs.push(...list);validate(d);for(let l of list)l.snapshot=l.snapshot||snapshot(S(l.step),l.actual);D().logs=d.logs;sel='';filter=-1;done('已新增 '+list.length+' 条记录')})}
-function data(){return box('项目管理',tbl(['项目','流程','资产','特性','执行记录','操作'],db.projects.map((p,i)=>[esc(p.name)+(p.demo?' · 示例':''),p.flows.length,p.assets.length,p.features.length,p.logs.length,i===db.current?btn('重命名',()=>form('项目重命名',nameField(p),o=>{if(db.projects.some(x=>x!==p&&x.name===o.name))throw Error('项目重名');p.name=o.name}))+btn('导出',backup)+(p.demo?'':btn('删除',()=>{if(confirm('确定删除本机项目「'+p.name+'」？请先导出备份。')){db.projects.splice(i,1);db.current=0;done('项目已删除')}},'danger')):btn('切换',()=>{db.current=i;save();go(5)})])),btn('复用当前流程建项目',()=>project(true),'mini'))+
+function data(){return entry()+box('项目管理',tbl(['项目','流程','资产','特性','执行记录','操作'],db.projects.map((p,i)=>[esc(p.name)+(p.demo?' · 示例':''),p.flows.length,p.assets.length,p.features.length,p.logs.length,i===db.current?btn('重命名',()=>form('项目重命名',nameField(p),o=>{if(db.projects.some(x=>x!==p&&x.name===o.name))throw Error('项目重名');p.name=o.name}))+btn('导出',backup)+(p.demo?'':btn('删除',()=>{if(confirm('确定删除本机项目「'+p.name+'」？请先导出备份。')){db.projects.splice(i,1);db.current=0;done('项目已删除')}},'danger')):btn('切换',()=>{db.current=i;save();go(5)})])),btn('复用当前流程建项目',()=>project(true),'mini'))+
  '<div class="grid">'+box('特性树 · CSV','<p>使用 UTF-8 编码。用 / 表示层级，填写未知或 L0 至 L4，空值按未知处理。按完整路径更新，自行生成缺少的父节点。</p>'+btn('下载模板',treeTemplate)+btn('导入特性树',importTree))+box('执行记录 · JSON','<p>从项目备份获取节点、特性和资产 ID。导入只追加，重复作业或无效引用整批拒绝。模板默认指向第一个节点。</p>'+btn('下载模板',logTemplate)+btn('导入记录',importLogs))+'</div>'+
  box('本地数据与扩展','<p>项目数据只保存在当前浏览器配置和文件路径下。换浏览器、移动程序或清除浏览数据前，请逐个导出项目。导入备份会创建新项目。</p><p>已用约 '+Math.round((raw||'').length*2/1024)+' KiB。只存 Trace 摘要及产物引用，勿写入密钥和敏感原文。</p><details><summary>查看执行数据接口与判定口径</summary><p>id 为唯一英文数字、短横线或下划线标识。step 为 Activity 节点 ID，feature 为特性 ID 或空串，actual 为使用资产 ID 数组，task 为 Task ID 字符串。work 为业务编号，同一节点重复独立执行请加批次后缀。</p><p>mode 依次为 0 未知、1 人工、2 人机协同、3 全自主。result 依次为 0 待验收、1 通过、2 未通过。未通过、人机协同或有改进备注且未关闭的记录进入待纠正。纠正不会改写原验收结果。</p><p>本版未联网采集。自动化率按已登记的 Activity 实例计算，不按 Task 数或工时计算。缺少记录时显示横线。</p></details>')}
 const colors=['#a99aff','#5ba9ff','#ffb760','#46ddc7','#65c9ff','#ed98d6','#ff917b','#8cdd97'];
@@ -331,6 +304,121 @@ function lineage(a){
  let arrow='<div class="direction">'+sym(18,24)+'</div>';
  let used=D().logs.filter(l=>l.actual.includes(a.id));
  view('资产关系 · '+a.name,'<div class="lineage">'+side('produces','生产与更新')+arrow+'<div class="mid" style="'+tone(a.t)+'">'+glyph(a.t)+'<h3>'+esc(a.name)+'</h3>'+tag(states[a.status],a.status)+'<p>'+esc(types[a.t])+'</p></div>'+arrow+side('deps','设计消费')+'</div><div class="row">'+tag(a.ver||'未标版本')+'<small>来源　'+esc(a.ref||'未登记')+'</small></div><p>'+esc(a.note)+'</p><div class="between line"><h3>实际使用 · '+used.length+' 次</h3>'+btn('编辑资产',()=>asset(a),'primary')+'</div>'+used.slice(-8).reverse().map(l=>'<div class="between line">'+btn(l.work+' / '+S(l.step).name,()=>log(l))+'<small>'+esc(l.date)+'</small></div>').join(''))
+}
+
+// File format v1. Only flat scalar mappings and the activities sequence are supported.
+function ensure(ok,msg){if(!ok)throw Error(msg)}
+function readConfig(txt,path,isFlow){
+ let root={},node=root,inside=false;
+ const allowed=isFlow?'id order name domain input output':'id name demo';
+ txt.split(/\r?\n/).forEach((raw,i)=>{
+  let loc=path+' 第 '+(i+1)+' 行 · ',line=raw.trimEnd();
+  if(!line.trim()||line.trim().startsWith('#'))return;
+  if(isFlow&&line==='activities:'){ensure(!inside,loc+'activities 重复');inside=true;root.activities=[];return}
+  if(inside){
+   if(line.startsWith('  - ')){node={};root.activities.push(node)}
+   else ensure(line.startsWith('    ')&&node!==root,loc+'节点缩进应为四个空格');
+   line=line.slice(4)
+  }
+  const m=line.match(/^([a-z]+):(?: +(.*))?$/);
+  ensure(m,loc+'检查缩进与英文冒号');let [,k,v='']=m;
+  ensure((inside?'id name input output gate target deps produces':allowed).split(' ').includes(k),loc+'未知字段 '+k);
+  ensure(!Object.hasOwnProperty.call(node,k),loc+k+' 重复');
+  if(['deps','produces'].includes(k)){
+   ensure(/^\[.*\]$/.test(v),loc+'引用列表请用 [id1, id2]');v=v.slice(1,-1).trim();v=v?v.split(',').map(x=>x.trim()):[];
+  }else if(v.startsWith('"')){try{v=JSON.parse(v)}catch{throw Error(loc+'请检查双引号')}}
+  else ensure(!/^['|>!&*\[{]/.test(v)&&!v.includes(' #')&&!v.includes(': '),loc+'含特殊字符的值请用英文双引号包裹');
+  node[k]=v
+ });
+ return root
+}
+function readProject(files){
+ const get=p=>{ensure(typeof files[p]==='string','缺少 '+p+'，请选择包含 project.yaml 的工程目录');return files[p].replace(/^\uFEFF/,'')};
+ const seen=new Map();
+ function id(x,loc){ensure(typeof x==='string'&&/^[A-Za-z][\w-]*$/.test(x),loc+' · ID 需以英文字母开头，只能使用字母、数字、短横线和下划线');ensure(!seen.has(x),loc+' · '+x+' 与 '+seen.get(x)+' 重复');seen.set(x,loc);return x}
+ function pickValue(xs,v,loc){let j=xs.indexOf(v);ensure(j>=0,loc+' · 无效值 '+v+'，可选 '+xs.join(' / '));return j}
+ function name(v,loc){ensure(typeof v==='string'&&v.trim(),loc+' · 名称不能为空');return v.trim()}
+ function rows(p,fields,cb){
+  let [head,...body]=parseCSV(get(p));ensure(head&&JSON.stringify(head)===JSON.stringify(fields),p+' 表头应为 '+fields.join(','));
+  return body.map((r,i)=>{let loc=p+' 第 '+(i+2)+' 条';ensure(r.length===head.length,loc+' · 列数错误');return cb(r,loc)})
+ }
+ let cfg=readConfig(get('project.yaml'),'project.yaml',false);
+ let d=blank(name(cfg.name,'project.yaml'));d.sourceId=id(cfg.id,'project.yaml');d.demo=pickValue(['false','true'],cfg.demo,'project.yaml demo')===1;
+ d.assets=rows('assets.csv',['id',...assetHead],([k,t,n,st,ver,ref,note],loc)=>({id:id(k,loc),t:pickValue(types,t,loc),name:name(n,loc),status:pickValue(states,st,loc),ver,ref,note}));
+ let keys=new Set(d.assets.map(a=>a.id));
+ function refs(arr,loc){ensure(Array.isArray(arr)&&unique(arr).length===arr.length,loc+' · 资产列表格式错误或重复');for(let a of arr)ensure(keys.has(a),loc+' · 请在 assets.csv 登记 '+a);return arr}
+ d.features=rows('features.csv',['id','parent','特性名称',...stages],([k,parent,n,...lv],loc)=>({id:id(k,loc),parent,name:name(n,loc),lv:lv.map(v=>pickValue(levels,v||'未知',loc))}));
+ let features=new Set(d.features.map(a=>a.id)),acts=new Set();
+ d.features.forEach(x=>ensure(!x.parent||features.has(x.parent),'features.csv · '+x.id+' 的父特性不存在 '+x.parent));
+ let paths=Object.keys(files).filter(p=>/^processes\/[^/]+\/process\.yaml$/.test(p)).sort();
+ ensure(paths.length,'请在 processes 的子目录中放置 process.yaml');
+ d.flows=paths.map(p=>{
+  let f=readConfig(get(p),p,true);ensure(f.activities?.length,p+' 缺少 activities 节点');ensure(/^\d+$/.test(f.order||'0'),p+' order 请填非负整数');
+  return {id:id(f.id,p),name:name(f.name,p),domain:name(f.domain,p),input:f.input||'',output:f.output||'',order:Number(f.order||0),steps:f.activities.map((a,i)=>{
+   let loc=p+' · 节点 '+(i+1);acts.add(id(a.id,loc));ensure(Array.isArray(a.deps),loc+' 缺少 deps');
+   return {id:a.id,name:name(a.name,loc),input:a.input||'',output:a.output||'',gate:a.gate||'',target:pickValue(levels,a.target||'未知',loc),deps:refs(a.deps,loc),produces:refs(a.produces||[],loc)}
+  })}
+ }).sort((a,b)=>a.order-b.order);
+ if('executions.json' in files){
+  let logs;try{logs=JSON.parse(get('executions.json'))}catch(e){throw Error('executions.json · '+e.message)}
+  ensure(Array.isArray(logs),'executions.json 顶层需要数组');
+  d.logs=logs.map((x,i)=>{
+   let loc='executions.json 第 '+(i+1)+' 条';ensure(x&&acts.has(x.activity),loc+' · 节点不存在');ensure(!x.feature||features.has(x.feature),loc+' · 特性不存在');
+   let tasks=x.tasks??[];ensure(Array.isArray(tasks)&&tasks.every(v=>typeof v==='string'&&v.trim()),loc+' · tasks 需为非空字符串组成的数组');
+   return {id:id(x.id,loc),date:x.date,work:x.work,step:x.activity,feature:x.feature??'',task:tasks.join(', '),mode:pickValue(modes,x.mode,loc),result:pickValue(results,x.result,loc),actual:refs(x.actual??[],loc),note:x.note??'',closed:x.closed??false,trace:x.trace??'',snapshot:x.snapshot||'文件未提供执行时快照'}
+  })
+ }
+ validate(d);return d
+}
+let rootFolder=null,reading=false;
+async function readFolder(dir){
+ let entries=[];
+ for await(let [n,h] of dir.entries()){
+  if(h.kind==='file'&&['project.yaml','assets.csv','features.csv','executions.json'].includes(n))entries.push([n,await h.getFile()]);
+  if(h.kind==='directory'&&n==='processes')for await(let [folder,sub] of h.entries()){
+   if(sub.kind!=='directory')continue;
+   for await(let [file,handle] of sub.entries())if(file==='process.yaml'&&handle.kind==='file')entries.push(['processes/'+folder+'/process.yaml',await handle.getFile()])
+  }
+ }
+ return readEntries(entries)
+}
+async function readEntries(entries){
+ let files=Object.create(null),bytes=0;
+ for(let [p,f] of entries){
+  if(!/^(project\.yaml|assets\.csv|features\.csv|executions\.json|processes\/[^/]+\/process\.yaml)$/.test(p))continue;
+  ensure(!(p in files),'工程文件重复 '+p);bytes+=f.size;ensure(bytes<=4000000,'配置总量超过 4 MB，请缩减记录或拆分工程');
+  files[p]=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer())
+ }
+ return readProject(files)
+}
+function installProject(d,handle){
+ let i=db.projects.findIndex(p=>p.sourceId===d.sourceId),old=db.current;
+ if(i<0)i=db.projects.length;
+ if(i<db.projects.length)d.id=db.projects[i].id;
+ let next={...db,current:i,projects:db.projects.slice()};next.projects[i]=d;
+ ensure(!locked&&localStorage.getItem(key)===raw,'浏览器存储不可用或有其他窗口写入，请先备份并刷新');
+ let text=JSON.stringify(next);localStorage.setItem(key,text);raw=text;db=next;rootFolder=handle;
+ collapsed.clear();go(old===i?tab:0,old===i&&tab===1?sel:'');notify('已读取 '+d.flows.length+' 条流程 · '+d.assets.length+' 项资产 · '+d.features.length+' 个特性')
+}
+function loadFail(e){if(e.name!=='AbortError')view('未更新，原数据已保留','<p>'+esc(e.message)+'</p>'+btn('重新选择目录',folderInput,'primary'))}
+function folderInput(){
+ let input=document.createElement('input');input.type='file';input.multiple=true;input.setAttribute('webkitdirectory','');input.onchange=async()=>{try{if(!input.files.length)return;let d=await readEntries(Array.from(input.files,f=>[f.webkitRelativePath.split('/').slice(1).join('/'),f]));installProject(d,null)}catch(e){loadFail(e)}};input.click()
+}
+async function openFolder(reload=false){
+ if(reading)return;
+ if(!window.showDirectoryPicker)return folderInput();
+ reading=true;
+ try{
+  let dir=reload&&rootFolder&&rootFolder.project===D().sourceId?rootFolder.dir:await window.showDirectoryPicker({mode:'read'});
+  let d=await readFolder(dir);installProject(d,{dir,project:d.sourceId})
+ }catch(e){if(e.name==='SecurityError'||e.name==='NotAllowedError')folderInput();else loadFail(e)}finally{reading=false}
+}
+function detach(){
+ if(!D().sourceId)return;
+ delete D().sourceId;D().name+='（本地副本）';rootFolder=null
+}
+function entry(){
+ return '<section class="panel"><div class="between"><div><h2>从工程文件生成驾驶舱</h2><p>选择解压后的 projects / agentspace 文件夹。修改文件后，点右上角「重新读取」。</p></div>'+btn('打开工程目录',()=>openFolder(),'primary')+'</div><div class="grid">'+[['processes/*/process.yaml','业务域、流程节点和知识依赖'],['assets.csv','资产类型、版本和验证状态'],['features.csv','特性树与五阶段等级'],['executions.json','作业、Task 与纠错记录']].map(([k,v],i)=>'<div class="infobox row">'+glyph([1,3,8,7][i])+'<div><b>'+k+'</b><p>'+v+'</p></div></div>').join('')+'</div><small>只读本机目录，文件不会上传。也可以在「数据管理」导入已有项目备份。</small></section>'
 }
 
 init();render()

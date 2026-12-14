@@ -1,0 +1,10 @@
+﻿id,parent,特性名称,需求,设计,开发,测试,发布
+feature-tasks,,任务管理,未知,未知,未知,未知,未知
+feature-schedule,feature-tasks,定时任务,L4,L4,L4,L4,L4
+feature-event,feature-tasks,事件任务,L4,L4,L3,L2,L1
+feature-collaboration,,协同执行,未知,未知,未知,未知,未知
+feature-workflow,feature-collaboration,Workflow,L3,L3,L2,L1,未知
+feature-team,feature-collaboration,AgentTeam,L3,L2,L0,L0,未知
+feature-engineering,,工程资产,未知,未知,未知,未知,未知
+feature-skills,feature-engineering,Skill 管理,L4,L4,L3,L3,L2
+feature-connectors,feature-engineering,连接器,L2,L2,L1,未知,未知

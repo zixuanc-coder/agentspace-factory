@@ -1,0 +1,23 @@
+id: testing
+order: 70
+domain: 研发交付
+name: 测试验证
+input: 变更请求
+output: 验证报告
+activities:
+  - id: testing-01
+    name: 生成回归用例
+    input: 变更请求
+    output: 用例集
+    gate: 核对用例集的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-07, skill-22, knowledge-testing, knowledge-spec, tool-repository, rule-22, evaluation-22]
+    produces: []
+  - id: testing-02
+    name: 执行验证
+    input: 用例集
+    output: 验证报告
+    gate: 核对验证报告的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-07, skill-23, knowledge-testing, tool-repository, rule-23, evaluation-23, template-06]
+    produces: []

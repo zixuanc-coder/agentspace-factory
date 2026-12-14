@@ -1,0 +1,23 @@
+id: review
+order: 100
+domain: 质量治理
+name: 代码检视与重构
+input: 代码变更
+output: 检视报告
+activities:
+  - id: review-01
+    name: 扫描变更
+    input: 代码变更
+    output: 问题清单
+    gate: 核对问题清单的完整性和引用依据
+    target: L4
+    deps: [agent-05, workflow-10, skill-29, knowledge-components, tool-quality, rule-29, evaluation-29]
+    produces: []
+  - id: review-02
+    name: 评估影响
+    input: 问题清单
+    output: 检视报告
+    gate: 核对检视报告的完整性和引用依据
+    target: L4
+    deps: [agent-05, workflow-10, skill-30, knowledge-architecture, tool-quality, rule-30, evaluation-30, template-09]
+    produces: []

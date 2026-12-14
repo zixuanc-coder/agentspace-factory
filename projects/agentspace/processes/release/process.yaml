@@ -1,0 +1,31 @@
+id: release
+order: 80
+domain: 研发交付
+name: 版本发布
+input: 验证报告
+output: 发布记录
+activities:
+  - id: release-01
+    name: 核对发布条件
+    input: 验证报告
+    output: 发布清单
+    gate: 核对发布清单的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-08, skill-24, knowledge-milestones, tool-repository, rule-24, evaluation-24]
+    produces: []
+  - id: release-02
+    name: 发布与观察
+    input: 发布清单
+    output: 发布记录
+    gate: 核对发布记录的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-08, skill-25, knowledge-rollback, tool-repository, rule-25, evaluation-25]
+    produces: []
+  - id: release-03
+    name: 回写知识
+    input: 发布记录
+    output: Release Note
+    gate: 核对Release Note的完整性和引用依据
+    target: L4
+    deps: [agent-03, workflow-08, skill-26, knowledge-spec, tool-repository, rule-26, evaluation-26, template-07]
+    produces: [knowledge-release-notes]

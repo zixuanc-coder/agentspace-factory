@@ -1,0 +1,23 @@
+id: daily
+order: 110
+domain: 项目管理
+name: 交付日报
+input: 当日进展
+output: 日报
+activities:
+  - id: daily-01
+    name: 汇聚交付数据
+    input: 当日进展
+    output: 交付统计
+    gate: 核对交付统计的完整性和引用依据
+    target: L4
+    deps: [agent-06, workflow-11, skill-31, knowledge-milestones, tool-project, rule-31, evaluation-31]
+    produces: []
+  - id: daily-02
+    name: 识别风险
+    input: 交付统计
+    output: 日报
+    gate: 核对日报的完整性和引用依据
+    target: L4
+    deps: [agent-06, workflow-11, skill-32, knowledge-fe-backlog, tool-project, rule-32, evaluation-32, template-10]
+    produces: []

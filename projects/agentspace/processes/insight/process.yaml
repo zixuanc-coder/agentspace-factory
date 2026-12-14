@@ -1,0 +1,31 @@
+id: insight
+order: 10
+domain: 产品规划
+name: 业界洞察
+input: 行业动态
+output: 洞察简报
+activities:
+  - id: insight-01
+    name: 采集竞品动态
+    input: 行业动态
+    output: 资料摘要
+    gate: 核对资料摘要的完整性和引用依据
+    target: L4
+    deps: [agent-01, workflow-01, skill-01, knowledge-sources, tool-search, rule-01, evaluation-01]
+    produces: []
+  - id: insight-02
+    name: 对比产品能力
+    input: 资料摘要
+    output: 差异清单
+    gate: 核对差异清单的完整性和引用依据
+    target: L4
+    deps: [agent-01, workflow-01, skill-02, knowledge-feature-tree, tool-search, rule-02, evaluation-02]
+    produces: []
+  - id: insight-03
+    name: 归纳机会点
+    input: 差异清单
+    output: 洞察简报
+    gate: 核对洞察简报的完整性和引用依据
+    target: L4
+    deps: [agent-01, workflow-01, skill-03, knowledge-roadmap, tool-search, rule-03, evaluation-03, template-01]
+    produces: [knowledge-competitors]

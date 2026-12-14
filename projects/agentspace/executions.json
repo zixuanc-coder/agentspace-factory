@@ -1,0 +1,181 @@
+[
+  {
+    "id": "run-01",
+    "date": "2026-12-14",
+    "work": "RR-001",
+    "activity": "rr-analysis-classify",
+    "feature": "feature-schedule",
+    "tasks": [
+      "T-100"
+    ],
+    "mode": "全自主",
+    "result": "通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-04",
+      "knowledge-history",
+      "tool-requirements",
+      "rule-04",
+      "evaluation-04"
+    ],
+    "note": "",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-02",
+    "date": "2026-12-14",
+    "work": "RR-002",
+    "activity": "rr-analysis-clarify",
+    "feature": "feature-event",
+    "tasks": [
+      "T-101"
+    ],
+    "mode": "全自主",
+    "result": "通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-05",
+      "knowledge-scenarios",
+      "tool-requirements",
+      "rule-05",
+      "evaluation-05"
+    ],
+    "note": "",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-03",
+    "date": "2026-12-14",
+    "work": "RR-003",
+    "activity": "rr-analysis-match",
+    "feature": "feature-workflow",
+    "tasks": [
+      "T-102"
+    ],
+    "mode": "人机协同",
+    "result": "通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-06"
+    ],
+    "note": "人工补充存量能力证据，检查知识检索。",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-04",
+    "date": "2026-12-14",
+    "work": "RR-004",
+    "activity": "rr-analysis-value",
+    "feature": "feature-team",
+    "tasks": [],
+    "mode": "人工",
+    "result": "通过",
+    "actual": [],
+    "note": "",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-05",
+    "date": "2026-12-14",
+    "work": "RR-005",
+    "activity": "rr-analysis-quality",
+    "feature": "feature-skills",
+    "tasks": [
+      "T-104"
+    ],
+    "mode": "全自主",
+    "result": "通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-08",
+      "knowledge-history",
+      "tool-requirements",
+      "rule-08",
+      "evaluation-08"
+    ],
+    "note": "",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-06",
+    "date": "2026-12-14",
+    "work": "RR-006",
+    "activity": "rr-analysis-report",
+    "feature": "feature-connectors",
+    "tasks": [
+      "T-105"
+    ],
+    "mode": "全自主",
+    "result": "通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-09",
+      "knowledge-feature-tree",
+      "tool-requirements",
+      "rule-09",
+      "evaluation-09",
+      "template-02"
+    ],
+    "note": "",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-07",
+    "date": "2026-12-14",
+    "work": "RR-007",
+    "activity": "rr-analysis-classify",
+    "feature": "feature-schedule",
+    "tasks": [
+      "T-106"
+    ],
+    "mode": "全自主",
+    "result": "未通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-04",
+      "knowledge-history",
+      "tool-requirements",
+      "rule-04",
+      "evaluation-04"
+    ],
+    "note": "分类错误，补充回归案例。",
+    "closed": false,
+    "trace": ""
+  },
+  {
+    "id": "run-08",
+    "date": "2026-12-14",
+    "work": "RR-008",
+    "activity": "rr-analysis-clarify",
+    "feature": "feature-event",
+    "tasks": [
+      "T-107"
+    ],
+    "mode": "全自主",
+    "result": "通过",
+    "actual": [
+      "agent-02",
+      "workflow-02",
+      "skill-05",
+      "knowledge-scenarios",
+      "tool-requirements",
+      "rule-05",
+      "evaluation-05"
+    ],
+    "note": "",
+    "closed": false,
+    "trace": ""
+  }
+]
